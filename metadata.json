@@ -1,0 +1,370 @@
+{
+  "name": "Neon Orbital Integrations",
+  "slug": "neon-orbital",
+  "version": 1,
+  "description": "A dashboard screenshot at the centre with integration chips orbiting around it on an inclined plane, linked to the dashboard by glowing neon lines that pulse with travelling beads of light. Drag to spin the ring with momentum.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "integrations",
+    "saas",
+    "automation",
+    "neon",
+    "orbit",
+    "three",
+    "ecosystem",
+    "dashboard"
+  ],
+  "category": "Premium",
+  "featured": true,
+  "poster": "/images/heroes/neon-orbital.png",
+  "install": {
+    "package": "@crazygl/hero-neon-orbital"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1100,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "interactive": true,
+    "supportsImages": true,
+    "supportsTransparency": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Plugged into everything.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "Eight tools, one product, real-time sync.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>One hub.</h2><p>Every tool your team already uses, wired into the same dashboard.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Live sync.</h2><p>Pulses on each connection show data flowing both ways in real time.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Plugged into everything.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Screenshot",
+        "fields": [
+          {
+            "id": "screenshot",
+            "label": "Dashboard screenshot",
+            "type": "media",
+            "default": "https://crazygl.com/samples/screenshot-dashboard-dark.avif",
+            "description": "Image (or video) shown at the centre. Aspect is auto-derived from the loaded media."
+          },
+          {
+            "id": "screenshotX",
+            "label": "Screenshot X",
+            "type": "slider",
+            "default": 0,
+            "min": -2,
+            "max": 2,
+            "step": 0.05,
+            "unit": "world"
+          },
+          {
+            "id": "screenshotY",
+            "label": "Screenshot Y",
+            "type": "slider",
+            "default": 0,
+            "min": -2,
+            "max": 2,
+            "step": 0.05,
+            "unit": "world"
+          },
+          {
+            "id": "screenshotScale",
+            "label": "Screenshot scale",
+            "type": "slider",
+            "default": 0.8,
+            "min": 0.5,
+            "max": 1.4,
+            "step": 0.05
+          },
+          {
+            "id": "screenshotTilt",
+            "label": "Screenshot tilt",
+            "type": "slider",
+            "default": 0,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "screenEmissive",
+            "label": "Screen emissive",
+            "type": "slider",
+            "default": 0.55,
+            "min": 0,
+            "max": 1.2,
+            "step": 0.05
+          }
+        ]
+      },
+      {
+        "label": "Chips",
+        "fields": [
+          {
+            "id": "chips",
+            "label": "Chips",
+            "type": "textarea",
+            "default": "Slack | S | #56e3ff\nGitHub | G | #dceaff\nStripe | $ | #a070ff\nAWS | A | #ffb45a\nNotion | N | #dceaff\nLinear | L | #3cffe0\nWebhooks | W | #56e3ff\nPostgres | Pg | #6ab2ff",
+            "description": "One chip per line. Format: label | glyph | color. Up to 12 chips."
+          },
+          {
+            "id": "chipSize",
+            "label": "Chip size",
+            "type": "slider",
+            "default": 0.45,
+            "min": 0.2,
+            "max": 0.7,
+            "step": 0.02,
+            "unit": "world"
+          },
+          {
+            "id": "outlineIntensity",
+            "label": "Outline intensity",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 2,
+            "step": 0.05
+          }
+        ]
+      },
+      {
+        "label": "Ring",
+        "fields": [
+          {
+            "id": "ringRadius",
+            "label": "Ring radius",
+            "type": "slider",
+            "default": 2.5,
+            "min": 1.5,
+            "max": 4,
+            "step": 0.05,
+            "unit": "world"
+          },
+          {
+            "id": "ringTilt",
+            "label": "Ring tilt",
+            "type": "slider",
+            "default": 25,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "autoRotateSpeed",
+            "label": "Auto rotation speed",
+            "type": "slider",
+            "default": 0.15,
+            "min": 0,
+            "max": 0.5,
+            "step": 0.01,
+            "unit": "rad/s"
+          },
+          {
+            "id": "dragSensitivity",
+            "label": "Drag sensitivity",
+            "type": "slider",
+            "default": 0.4,
+            "min": 0.2,
+            "max": 1.5,
+            "step": 0.05,
+            "description": "Drag-to-rotate sensitivity."
+          },
+          {
+            "id": "momentumDecay",
+            "label": "Momentum decay",
+            "type": "slider",
+            "default": 0.95,
+            "min": 0.85,
+            "max": 0.99,
+            "step": 0.005
+          }
+        ]
+      },
+      {
+        "label": "Connection Lines",
+        "fields": [
+          {
+            "id": "lineColor",
+            "label": "Line color",
+            "type": "color",
+            "default": "#56e3ff"
+          },
+          {
+            "id": "lineOpacity",
+            "label": "Line opacity",
+            "type": "slider",
+            "default": 0.75,
+            "min": 0,
+            "max": 1,
+            "step": 0.02
+          },
+          {
+            "id": "pulseEnabled",
+            "label": "Pulse beads",
+            "type": "toggle",
+            "default": true
+          },
+          {
+            "id": "pulseSpeed",
+            "label": "Pulse speed",
+            "type": "slider",
+            "default": 0.8,
+            "min": 0,
+            "max": 2,
+            "step": 0.05,
+            "unit": "Hz",
+            "showWhen": {
+              "pulseEnabled": true
+            }
+          },
+          {
+            "id": "pulseBrightness",
+            "label": "Pulse brightness",
+            "type": "slider",
+            "default": 1.5,
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "showWhen": {
+              "pulseEnabled": true
+            }
+          }
+        ]
+      },
+      {
+        "label": "Atmosphere",
+        "fields": [
+          {
+            "id": "haloColor",
+            "label": "Halo color",
+            "type": "color",
+            "default": "#56e3ff"
+          },
+          {
+            "id": "haloStrength",
+            "label": "Halo strength",
+            "type": "slider",
+            "default": 0.4,
+            "min": 0,
+            "max": 1,
+            "step": 0.02
+          },
+          {
+            "id": "bgCenter",
+            "label": "Background center",
+            "type": "color",
+            "default": "#0a1230"
+          },
+          {
+            "id": "bgEdge",
+            "label": "Background edge",
+            "type": "color",
+            "default": "#02040a"
+          },
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false
+          }
+        ]
+      },
+      {
+        "label": "Motion",
+        "fields": [
+          {
+            "id": "parallaxStrength",
+            "label": "Parallax strength",
+            "type": "slider",
+            "default": 0.35,
+            "min": 0,
+            "max": 1,
+            "step": 0.02
+          }
+        ]
+      }
+    ]
+  }
+}
